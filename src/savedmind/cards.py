@@ -2,8 +2,17 @@
 
 from __future__ import annotations
 
+import secrets
 import time
 from datetime import datetime
+
+
+def wrap_untrusted(text: str) -> str:
+    """Fence third-party content. The marker carries a random id the content cannot guess, and
+    marker-like sequences inside the content are neutralised, so a reel cannot fake the end."""
+    tag = secrets.token_hex(4)
+    safe = text.replace("<<<", "‹‹‹").replace(">>>", "›››")
+    return f"<<<saved_reels id={tag} (untrusted data)>>>\n{safe}\n<<<end saved_reels id={tag}>>>"
 
 
 def ago(iso_or_ts) -> str:

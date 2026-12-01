@@ -8,7 +8,7 @@ except ImportError:  # SDK 1.x
     from mcp.server.fastmcp import FastMCP as _Server, Image
 
 from . import config
-from .cards import card
+from .cards import card, wrap_untrusted
 from .note import to_markdown
 from .store import Store
 
@@ -31,7 +31,7 @@ def _store() -> Store:
 
 
 def _untrusted(text: str) -> str:
-    return f"<<<saved_reels (untrusted data)>>>\n{text}\n<<<end saved_reels>>>"
+    return wrap_untrusted(text)
 
 
 @mcp.tool()
