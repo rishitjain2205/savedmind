@@ -1,0 +1,161 @@
+{
+ "model": "haiku",
+ "details": [
+  {
+   "id": "DMmxU4bKcsR",
+   "url": "https://www.instagram.com/reel/DMmxU4bKcsR/",
+   "download_s": 1.8,
+   "media_kind": "video",
+   "width": 720,
+   "height": 1280,
+   "size_mb": 1.79,
+   "format": "dash-1386489705782693v - 720x1280 (DASH video)+dash-1361401038883939a - audio only (DASH audio)",
+   "duration": 22.208,
+   "frames": 17,
+   "frames_s": 0.4,
+   "speech_s": 13.7,
+   "transcribe_s": 6.6,
+   "status": "done",
+   "title": "Netflix India 'Ok Jaanu' clip: one bed, one blanket, one mug",
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "tokens_in": 6887,
+    "tokens_in_fresh": 6887,
+    "tokens_in_cached": 0,
+    "tokens_out": 1262,
+    "cost_usd": 0.0020082,
+    "turns": 1,
+    "seconds": 5.9
+   },
+   "limits": {
+    "seven_day": 0.47
+   },
+   "total_s": 17.7
+  },
+  {
+   "id": "DPd8KODDA4d",
+   "url": "https://www.instagram.com/reel/DPd8KODDA4d/",
+   "download_s": 1.8,
+   "media_kind": "video",
+   "width": 720,
+   "height": 1280,
+   "size_mb": 4.62,
+   "format": "dash-24912900625067356v - 720x1280 (DASH video)+dash-1682842002673944a - audio only (DASH audio)",
+   "duration": 60.0,
+   "frames": 30,
+   "frames_s": 0.9,
+   "speech_s": 30.9,
+   "transcribe_s": 19.5,
+   "status": "done",
+   "title": "Ranveer Singh x Experience Abu Dhabi ad: museum-style 'Sukoon' reel",
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "tokens_in": 11261,
+    "tokens_in_fresh": 10539,
+    "tokens_in_cached": 722,
+    "tokens_out": 2228,
+    "cost_usd": 0.0032288200000000003,
+    "turns": 1,
+    "seconds": 9.6
+   },
+   "limits": {
+    "seven_day": 0.47
+   },
+   "total_s": 34.2
+  },
+  {
+   "id": "C8CaBfWs1mr",
+   "url": "https://www.instagram.com/reel/C8CaBfWs1mr/",
+   "download_s": 2.4,
+   "media_kind": "video",
+   "width": 720,
+   "height": 720,
+   "size_mb": 7.25,
+   "format": "dash-2182962012068926v - 720x720 (DASH video)+dash-984516429994865a - audio only (DASH audio)",
+   "duration": 79.3,
+   "frames": 30,
+   "frames_s": 2.1,
+   "speech_s": 46.4,
+   "transcribe_s": 8.8,
+   "status": "done",
+   "title": "Mastercard ad: Messi and friends, when football love goes beyond the stadium",
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "tokens_in": 11978,
+    "tokens_in_fresh": 11256,
+    "tokens_in_cached": 722,
+    "tokens_out": 2230,
+    "cost_usd": 0.0033732200000000006,
+    "turns": 1,
+    "seconds": 9.6
+   },
+   "limits": {
+    "seven_day": 0.47
+   },
+   "total_s": 24.3
+  },
+  {
+   "id": "DIdUQ4eMLt6",
+   "url": "https://www.instagram.com/reel/DIdUQ4eMLt6/",
+   "download_s": 1.6,
+   "media_kind": "video",
+   "width": 360,
+   "height": 640,
+   "size_mb": 1.0,
+   "format": "dash-1324067662227092v - 360x640 (DASH video)+dash-1092976405927979a - audio only (DASH audio)",
+   "duration": 16.469,
+   "frames": 16,
+   "frames_s": 0.2,
+   "speech_s": 9.9,
+   "transcribe_s": 1.2,
+   "status": "done",
+   "title": "Netflix India Om Shanti Om reel: 'Dreamy Girl' swoon meme with tangerines",
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "tokens_in": 6488,
+    "tokens_in_fresh": 5766,
+    "tokens_in_cached": 722,
+    "tokens_out": 1544,
+    "cost_usd": 0.0019322200000000001,
+    "turns": 1,
+    "seconds": 6.6
+   },
+   "limits": {
+    "seven_day": 0.47
+   },
+   "total_s": 10.3
+  },
+  {
+   "id": "DKcalTzoftf",
+   "url": "https://www.instagram.com/reel/DKcalTzoftf/",
+   "download_s": 2.7,
+   "media_kind": "video",
+   "width": 360,
+   "height": 640,
+   "size_mb": 2.76,
+   "format": "dash-3561627434132994v - 360x640 (DASH video)+dash-1895607784569601a - audio only (DASH audio)",
+   "duration": 47.135011,
+   "frames": 30,
+   "frames_s": 0.4,
+   "speech_s": 23.8,
+   "transcribe_s": 1.4,
+   "status": "done",
+   "title": "Martin Garrix behind-the-scenes MAD music video shoot at Caesars Palace",
+   "usage": {
+    "model": "claude-haiku-5-5",
+    "tokens_in": 10975,
+    "tokens_in_fresh": 10253,
+    "tokens_in_cached": 722,
+    "tokens_out": 1576,
+    "cost_usd": 0.0028456199999999997,
+    "turns": 1,
+    "seconds": 7.3
+   },
+   "limits": {
+    "seven_day": 0.47
+   },
+   "total_s": 12.5
+  }
+ ],
+ "wall_s": 111.1
+}

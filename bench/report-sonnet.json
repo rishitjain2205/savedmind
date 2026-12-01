@@ -1,0 +1,396 @@
+{
+ "model": "sonnet",
+ "details": [
+  {
+   "id": "Da6DPjrsSgB",
+   "url": "https://www.instagram.com/reel/Da6DPjrsSgB/",
+   "download_s": 1.6,
+   "media_kind": "video",
+   "width": 716,
+   "height": 1274,
+   "size_mb": 0.02,
+   "format": "dash-1349576250481805v - 716x1274 (DASH video)+dash-1349570423815721a - audio only (DASH audio)",
+   "duration": 2.0,
+   "frames": 2,
+   "frames_s": 0.2,
+   "speech_s": 0.0,
+   "transcribe_s": 0.3,
+   "status": "done",
+   "title": "Random 2-second clip of a white car's rear (accidental video)",
+   "usage": {
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 2717,
+    "tokens_in_fresh": 1360,
+    "tokens_in_cached": 1357,
+    "tokens_out": 862,
+    "cost_usd": 0.014191700000000002,
+    "turns": 2,
+    "seconds": 5.9
+   },
+   "limits": {
+    "seven_day": 0.43
+   },
+   "total_s": 9.9
+  },
+  {
+   "id": "DZaO__gO0rz",
+   "url": "https://www.instagram.com/reel/DZaO__gO0rz/",
+   "download_s": 1.8,
+   "media_kind": "video",
+   "width": 576,
+   "height": 1024,
+   "size_mb": 0.65,
+   "format": "dash-26861173996888571v - 576x1024 (DASH video)+dash-2541517919598342a - audio only (DASH audio)",
+   "duration": 14.395011,
+   "frames": 7,
+   "frames_s": 0.2,
+   "speech_s": 9.5,
+   "transcribe_s": 1.4,
+   "status": "done",
+   "title": "Messi uses ChatGPT to dye his hair Argentina flag colors (Ad)",
+   "usage": {
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 4567,
+    "tokens_in_fresh": 2,
+    "tokens_in_cached": 4565,
+    "tokens_out": 1490,
+    "cost_usd": 0.015360500000000001,
+    "turns": 2,
+    "seconds": 9.3
+   },
+   "limits": {
+    "seven_day": 0.43
+   },
+   "total_s": 16.5
+  },
+  {
+   "id": "DQCkNLtgqEe",
+   "url": "https://www.instagram.com/reel/DQCkNLtgqEe/",
+   "download_s": 5.5,
+   "media_kind": "video",
+   "width": 720,
+   "height": 1280,
+   "size_mb": 5.03,
+   "format": "dash-1715092362397992v - 720x1280 (DASH video)+dash-24903773259308438a - audio only (DASH audio)",
+   "duration": 26.19286,
+   "frames": 19,
+   "frames_s": 0.9,
+   "speech_s": 0.0,
+   "transcribe_s": 0.2,
+   "status": "done",
+   "title": "Ed Sheeran and Karan Aujla behind-the-scenes for Symmetry Punjabi bit",
+   "usage": {
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 8069,
+    "tokens_in_fresh": 6712,
+    "tokens_in_cached": 1357,
+    "tokens_out": 1250,
+    "cost_usd": 0.0394797,
+    "turns": 2,
+    "seconds": 8.8
+   },
+   "limits": {
+    "seven_day": 0.43
+   },
+   "total_s": 16.9
+  },
+  {
+   "id": "DPd8KODDA4d",
+   "url": "https://www.instagram.com/reel/DPd8KODDA4d/",
+   "download_s": 6.1,
+   "media_kind": "video",
+   "width": 720,
+   "height": 1280,
+   "size_mb": 4.62,
+   "format": "dash-24912900625067356v - 720x1280 (DASH video)+dash-1682842002673944a - audio only (DASH audio)",
+   "duration": 60.0,
+   "frames": 30,
+   "frames_s": 2.7,
+   "speech_s": 30.9,
+   "transcribe_s": 24.9,
+   "status": "done",
+   "title": "Ranveer Singh and Deepika Padukone in Experience Abu Dhabi \"90 A.D.\" film",
+   "usage": {
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 11939,
+    "tokens_in_fresh": 10582,
+    "tokens_in_cached": 1357,
+    "tokens_out": 1951,
+    "cost_usd": 0.0619697,
+    "turns": 2,
+    "seconds": 12.4
+   },
+   "limits": {
+    "seven_day": 0.43
+   },
+   "total_s": 47.8
+  },
+  {
+   "id": "DPL6xC_jJQU",
+   "url": "https://www.instagram.com/reel/DPL6xC_jJQU/",
+   "download_s": 2.8,
+   "media_kind": "video",
+   "width": 720,
+   "height": 1280,
+   "size_mb": 4.6,
+   "format": "dash-1985080342290595v - 720x1280 (DASH video)+dash-1342606184146544a - audio only (DASH audio)",
+   "duration": 20.133333,
+   "frames": 14,
+   "frames_s": 1.1,
+   "speech_s": 0.4,
+   "transcribe_s": 0.2,
+   "status": "done",
+   "title": "Mummy learns Canva editing: adds hair, shirt, glasses, heart effects to photo",
+   "usage": {
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 6482,
+    "tokens_in_fresh": 5125,
+    "tokens_in_cached": 1357,
+    "tokens_out": 1293,
+    "cost_usd": 0.0335617,
+    "turns": 2,
+    "seconds": 10.1
+   },
+   "limits": {
+    "seven_day": 0.43
+   },
+   "total_s": 15.6
+  },
+  {
+   "id": "DOuM2pFiEsz",
+   "url": "https://www.instagram.com/reel/DOuM2pFiEsz/",
+   "status": "unavailable",
+   "reason": "no image found on the embed page"
+  },
+  {
+   "id": "DN-lJPxEX-d",
+   "url": "https://www.instagram.com/reel/DN-lJPxEX-d/",
+   "download_s": 8.0,
+   "media_kind": "video",
+   "width": 720,
+   "height": 1280,
+   "size_mb": 10.77,
+   "format": "dash-2088290205040267v - 720x1280 (DASH video)+dash-1139097448183840a - audio only (DASH audio)",
+   "duration": 65.038005,
+   "frames": 30,
+   "frames_s": 14.1,
+   "speech_s": 55.6,
+   "transcribe_s": 50.4,
+   "status": "done",
+   "title": "GenZ GF vs Millennial BF: planning house party invitation with Canva AI (ad)",
+   "usage": {
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 12175,
+    "tokens_in_fresh": 10818,
+    "tokens_in_cached": 1357,
+    "tokens_out": 1553,
+    "cost_usd": 0.05893369999999999,
+    "turns": 2,
+    "seconds": 10.8
+   },
+   "limits": {
+    "seven_day": 0.43
+   },
+   "total_s": 87.6
+  },
+  {
+   "id": "DMmxU4bKcsR",
+   "url": "https://www.instagram.com/reel/DMmxU4bKcsR/",
+   "download_s": 2.9,
+   "media_kind": "video",
+   "width": 720,
+   "height": 1280,
+   "size_mb": 1.79,
+   "format": "dash-1386489705782693v - 720x1280 (DASH video)+dash-1361401038883939a - audio only (DASH audio)",
+   "duration": 22.208,
+   "frames": 17,
+   "frames_s": 0.8,
+   "speech_s": 13.7,
+   "transcribe_s": 8.6,
+   "status": "done",
+   "title": "Ok Jaanu clip: one bed, one blanket, flirty banter (Netflix India)",
+   "usage": {
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 7565,
+    "tokens_in_fresh": 6208,
+    "tokens_in_cached": 1357,
+    "tokens_out": 1356,
+    "cost_usd": 0.0385237,
+    "turns": 2,
+    "seconds": 8.9
+   },
+   "limits": {
+    "seven_day": 0.43
+   },
+   "total_s": 23.4
+  },
+  {
+   "id": "DKw2J6TMZd7",
+   "url": "https://www.instagram.com/reel/DKw2J6TMZd7/",
+   "download_s": 3.9,
+   "media_kind": "video",
+   "width": 720,
+   "height": 1280,
+   "size_mb": 6.92,
+   "format": "dash-1601735581179344v - 720x1280 (DASH video)+dash-3400985313386086a - audio only (DASH audio)",
+   "duration": 77.2,
+   "frames": 30,
+   "frames_s": 2.3,
+   "speech_s": 48.4,
+   "transcribe_s": 7.1,
+   "status": "done",
+   "title": "Messi on the number 10 and his tattoos \u2013 Mastercard Priceless campaign",
+   "usage": {
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 12006,
+    "tokens_in_fresh": 10649,
+    "tokens_in_cached": 1357,
+    "tokens_out": 1737,
+    "cost_usd": 0.060097700000000004,
+    "turns": 2,
+    "seconds": 10.8
+   },
+   "limits": {
+    "seven_day": 0.43
+   },
+   "total_s": 26.8
+  },
+  {
+   "id": "DKcalTzoftf",
+   "url": "https://www.instagram.com/reel/DKcalTzoftf/",
+   "download_s": 2.5,
+   "media_kind": "video",
+   "width": 360,
+   "height": 640,
+   "size_mb": 2.76,
+   "format": "dash-3561627434132994v - 360x640 (DASH video)+dash-1895607784569601a - audio only (DASH audio)",
+   "duration": 47.135011,
+   "frames": 30,
+   "frames_s": 0.4,
+   "speech_s": 23.8,
+   "transcribe_s": 5.9,
+   "status": "done",
+   "title": "Martin Garrix and Lauv behind the scenes of MAD music video in Vegas",
+   "usage": {
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 24503,
+    "tokens_in_fresh": 11495,
+    "tokens_in_cached": 13008,
+    "tokens_out": 5182,
+    "cost_usd": 0.0990928,
+    "turns": 3,
+    "seconds": 29.2
+   },
+   "limits": {
+    "seven_day": 0.43
+   },
+   "total_s": 40.9
+  },
+  {
+   "id": "DIdUQ4eMLt6",
+   "url": "https://www.instagram.com/reel/DIdUQ4eMLt6/",
+   "download_s": 2.0,
+   "media_kind": "video",
+   "width": 360,
+   "height": 640,
+   "size_mb": 1.0,
+   "format": "dash-1324067662227092v - 360x640 (DASH video)+dash-1092976405927979a - audio only (DASH audio)",
+   "duration": 16.469,
+   "frames": 16,
+   "frames_s": 0.3,
+   "speech_s": 9.9,
+   "transcribe_s": 1.1,
+   "status": "done",
+   "title": "Netflix India split-screen: Om Shanti Om Dreamy Girl meets When Life Gives You Tangerines",
+   "usage": {
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 15713,
+    "tokens_in_fresh": 7192,
+    "tokens_in_cached": 8521,
+    "tokens_out": 3522,
+    "cost_usd": 0.06483209999999999,
+    "turns": 3,
+    "seconds": 20.5
+   },
+   "limits": {
+    "seven_day": 0.43
+   },
+   "total_s": 24.5
+  },
+  {
+   "id": "DGyFM8jq-va",
+   "url": "https://www.instagram.com/reel/DGyFM8jq-va/",
+   "download_s": 6.1,
+   "media_kind": "video",
+   "width": 720,
+   "height": 1280,
+   "size_mb": 21.55,
+   "format": "dash-24421778720775681v - 720x1280 (DASH video)+dash-1574587953230079a - audio only (DASH audio)",
+   "duration": 90.666667,
+   "frames": 30,
+   "frames_s": 2.4,
+   "speech_s": 0.0,
+   "transcribe_s": 0.4,
+   "status": "done",
+   "title": "PM Modi's visit to Vantara wildlife rescue centre, meeting many animals",
+   "usage": {
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 11512,
+    "tokens_in_fresh": 10155,
+    "tokens_in_cached": 1357,
+    "tokens_out": 1772,
+    "cost_usd": 0.0584717,
+    "turns": 2,
+    "seconds": 11.7
+   },
+   "limits": {
+    "seven_day": 0.43
+   },
+   "total_s": 21.3
+  },
+  {
+   "id": "C_n6dtMOo7r",
+   "url": "https://www.instagram.com/reel/C_n6dtMOo7r/",
+   "status": "unavailable",
+   "reason": "[Instagram] C_n6dtMOo7r: This content isn't available to everyone: It can't be seen by certain audiences."
+  },
+  {
+   "id": "C__a0DPyU5i",
+   "url": "https://www.instagram.com/reel/C__a0DPyU5i/",
+   "status": "unavailable",
+   "reason": "[Instagram] C__a0DPyU5i: This content isn't available to everyone: It can't be seen by certain audiences."
+  },
+  {
+   "id": "C8CaBfWs1mr",
+   "url": "https://www.instagram.com/reel/C8CaBfWs1mr/",
+   "download_s": 2.3,
+   "media_kind": "video",
+   "width": 720,
+   "height": 720,
+   "size_mb": 7.25,
+   "format": "dash-2182962012068926v - 720x720 (DASH video)+dash-984516429994865a - audio only (DASH audio)",
+   "duration": 79.3,
+   "frames": 30,
+   "frames_s": 0.9,
+   "speech_s": 46.4,
+   "transcribe_s": 6.0,
+   "status": "done",
+   "title": "Mastercard Priceless ad: Messi pays for everyone, Copa Am\u00e9rica 2024",
+   "usage": {
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 38816,
+    "tokens_in_fresh": 18655,
+    "tokens_in_cached": 20161,
+    "tokens_out": 5025,
+    "cost_usd": 0.12687810000000002,
+    "turns": 3,
+    "seconds": 28.8
+   },
+   "limits": {
+    "seven_day": 0.45
+   },
+   "total_s": 39.7
+  }
+ ],
+ "wall_s": 418.6
+}

@@ -1,0 +1,161 @@
+{
+ "model": "sonnet",
+ "details": [
+  {
+   "id": "DMmxU4bKcsR",
+   "url": "https://www.instagram.com/reel/DMmxU4bKcsR/",
+   "download_s": 1.8,
+   "media_kind": "video",
+   "width": 720,
+   "height": 1280,
+   "size_mb": 1.79,
+   "format": "dash-1386489705782693v - 720x1280 (DASH video)+dash-1361401038883939a - audio only (DASH audio)",
+   "duration": 22.208,
+   "frames": 17,
+   "frames_s": 0.4,
+   "speech_s": 13.7,
+   "transcribe_s": 9.7,
+   "status": "done",
+   "title": "Ok Jaanu clip: one bed, one blanket, 'Maybe not' banter",
+   "usage": {
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 6866,
+    "tokens_in_fresh": 6866,
+    "tokens_in_cached": 0,
+    "tokens_out": 1056,
+    "cost_usd": 0.03802,
+    "turns": 1,
+    "seconds": 7.7
+   },
+   "limits": {
+    "seven_day": 0.46
+   },
+   "total_s": 23.2
+  },
+  {
+   "id": "DPd8KODDA4d",
+   "url": "https://www.instagram.com/reel/DPd8KODDA4d/",
+   "download_s": 2.1,
+   "media_kind": "video",
+   "width": 720,
+   "height": 1280,
+   "size_mb": 4.62,
+   "format": "dash-24912900625067356v - 720x1280 (DASH video)+dash-1682842002673944a - audio only (DASH audio)",
+   "duration": 60.0,
+   "frames": 30,
+   "frames_s": 1.0,
+   "speech_s": 30.9,
+   "transcribe_s": 24.3,
+   "status": "done",
+   "title": "Ranveer Singh and Deepika Padukone Experience Abu Dhabi 'Find your pace' ad",
+   "usage": {
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 11240,
+    "tokens_in_fresh": 10518,
+    "tokens_in_cached": 722,
+    "tokens_out": 1967,
+    "cost_usd": 0.061810199999999996,
+    "turns": 1,
+    "seconds": 13.2
+   },
+   "limits": {
+    "seven_day": 0.46
+   },
+   "total_s": 43.2
+  },
+  {
+   "id": "C8CaBfWs1mr",
+   "url": "https://www.instagram.com/reel/C8CaBfWs1mr/",
+   "download_s": 2.2,
+   "media_kind": "video",
+   "width": 720,
+   "height": 720,
+   "size_mb": 7.25,
+   "format": "dash-2182962012068926v - 720x720 (DASH video)+dash-984516429994865a - audio only (DASH audio)",
+   "duration": 79.3,
+   "frames": 30,
+   "frames_s": 0.7,
+   "speech_s": 46.4,
+   "transcribe_s": 5.4,
+   "status": "done",
+   "title": "Mastercard #priceless ad: Messi's meals, ice cream and sports shop paid for",
+   "usage": {
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 11957,
+    "tokens_in_fresh": 11235,
+    "tokens_in_cached": 722,
+    "tokens_out": 1834,
+    "cost_usd": 0.0633482,
+    "turns": 1,
+    "seconds": 12.9
+   },
+   "limits": {
+    "seven_day": 0.46
+   },
+   "total_s": 22.7
+  },
+  {
+   "id": "DIdUQ4eMLt6",
+   "url": "https://www.instagram.com/reel/DIdUQ4eMLt6/",
+   "download_s": 1.6,
+   "media_kind": "video",
+   "width": 360,
+   "height": 640,
+   "size_mb": 1.0,
+   "format": "dash-1324067662227092v - 360x640 (DASH video)+dash-1092976405927979a - audio only (DASH audio)",
+   "duration": 16.469,
+   "frames": 16,
+   "frames_s": 0.3,
+   "speech_s": 9.9,
+   "transcribe_s": 3.4,
+   "status": "done",
+   "title": "Netflix India split-screen: Om Shanti Om 'Dreamy Girl' meets When Life Gives You Tangerines",
+   "usage": {
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 6467,
+    "tokens_in_fresh": 5745,
+    "tokens_in_cached": 722,
+    "tokens_out": 1325,
+    "cost_usd": 0.0362982,
+    "turns": 1,
+    "seconds": 9.6
+   },
+   "limits": {
+    "seven_day": 0.47
+   },
+   "total_s": 16.7
+  },
+  {
+   "id": "DKcalTzoftf",
+   "url": "https://www.instagram.com/reel/DKcalTzoftf/",
+   "download_s": 1.8,
+   "media_kind": "video",
+   "width": 360,
+   "height": 640,
+   "size_mb": 2.76,
+   "format": "dash-3561627434132994v - 360x640 (DASH video)+dash-1895607784569601a - audio only (DASH audio)",
+   "duration": 47.135011,
+   "frames": 30,
+   "frames_s": 0.7,
+   "speech_s": 23.8,
+   "transcribe_s": 6.2,
+   "status": "done",
+   "title": "Behind the scenes of Martin Garrix and Lauv 'MAD' music video in Vegas",
+   "usage": {
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 10954,
+    "tokens_in_fresh": 10232,
+    "tokens_in_cached": 722,
+    "tokens_out": 1684,
+    "cost_usd": 0.057836200000000004,
+    "turns": 1,
+    "seconds": 11.5
+   },
+   "limits": {
+    "seven_day": 0.47
+   },
+   "total_s": 23.2
+  }
+ ],
+ "wall_s": 141.0
+}

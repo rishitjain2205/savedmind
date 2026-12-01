@@ -1,0 +1,167 @@
+{
+ "model": "sonnet",
+ "details": [
+  {
+   "id": "Da6DPjrsSgB",
+   "url": "https://www.instagram.com/reel/Da6DPjrsSgB/",
+   "download_s": 1.9,
+   "media_kind": "video",
+   "width": 716,
+   "height": 1274,
+   "size_mb": 0.02,
+   "format": "dash-1349576250481805v - 716x1274 (DASH video)+dash-1349570423815721a - audio only (DASH audio)",
+   "duration": 2.0,
+   "frames": 3,
+   "frames_s": 0.2,
+   "speech_s": 0.0,
+   "transcribe_s": 0.4,
+   "status": "done",
+   "title": "Accidental blurry clip of a white car's rear (random video)",
+   "usage": {
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 7122,
+    "tokens_in_fresh": 4093,
+    "tokens_in_cached": 3029,
+    "tokens_out": 1691,
+    "cost_usd": 0.03357690000000001,
+    "turns": 3,
+    "seconds": 10.4
+   },
+   "limits": {
+    "seven_day": 0.43
+   },
+   "total_s": 15.4
+  },
+  {
+   "id": "DZaO__gO0rz",
+   "url": "https://www.instagram.com/reel/DZaO__gO0rz/",
+   "download_s": 1.7,
+   "media_kind": "video",
+   "width": 576,
+   "height": 1024,
+   "size_mb": 0.65,
+   "format": "dash-26861173996888571v - 576x1024 (DASH video)+dash-2541517919598342a - audio only (DASH audio)",
+   "duration": 14.395011,
+   "frames": 7,
+   "frames_s": 0.2,
+   "speech_s": 9.5,
+   "transcribe_s": 1.4,
+   "status": "done",
+   "title": "Messi uses ChatGPT to dye his hair Argentina colors (ad)",
+   "usage": {
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 4567,
+    "tokens_in_fresh": 3210,
+    "tokens_in_cached": 1357,
+    "tokens_out": 1400,
+    "cost_usd": 0.0269717,
+    "turns": 2,
+    "seconds": 9.3
+   },
+   "limits": {
+    "seven_day": 0.43
+   },
+   "total_s": 13.3
+  },
+  {
+   "id": "DQCkNLtgqEe",
+   "url": "https://www.instagram.com/reel/DQCkNLtgqEe/",
+   "download_s": 2.8,
+   "media_kind": "video",
+   "width": 720,
+   "height": 1280,
+   "size_mb": 5.03,
+   "format": "dash-1715092362397992v - 720x1280 (DASH video)+dash-24903773259308438a - audio only (DASH audio)",
+   "duration": 26.19286,
+   "frames": 30,
+   "frames_s": 0.7,
+   "speech_s": 0.0,
+   "transcribe_s": 0.2,
+   "status": "done",
+   "title": "Ed Sheeran and Karan Aujla celebrate Symmetry Play remixes EP, Punjabi bit",
+   "usage": {
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 11523,
+    "tokens_in_fresh": 10166,
+    "tokens_in_cached": 1357,
+    "tokens_out": 1278,
+    "cost_usd": 0.0535757,
+    "turns": 2,
+    "seconds": 8.3
+   },
+   "limits": {
+    "seven_day": 0.43
+   },
+   "total_s": 12.8
+  },
+  {
+   "id": "DPd8KODDA4d",
+   "url": "https://www.instagram.com/reel/DPd8KODDA4d/",
+   "download_s": 2.5,
+   "media_kind": "video",
+   "width": 720,
+   "height": 1280,
+   "size_mb": 4.62,
+   "format": "dash-24912900625067356v - 720x1280 (DASH video)+dash-1682842002673944a - audio only (DASH audio)",
+   "duration": 60.0,
+   "frames": 30,
+   "frames_s": 0.9,
+   "speech_s": 30.9,
+   "transcribe_s": 20.0,
+   "status": "done",
+   "title": "Ranveer Singh and Deepika in Experience Abu Dhabi \"90 A.D.\" film",
+   "usage": {
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 11939,
+    "tokens_in_fresh": 10582,
+    "tokens_in_cached": 1357,
+    "tokens_out": 1900,
+    "cost_usd": 0.061459700000000006,
+    "turns": 2,
+    "seconds": 11.1
+   },
+   "limits": {
+    "seven_day": 0.43
+   },
+   "total_s": 35.8
+  },
+  {
+   "id": "DPL6xC_jJQU",
+   "url": "https://www.instagram.com/reel/DPL6xC_jJQU/",
+   "download_s": 3.2,
+   "media_kind": "video",
+   "width": 720,
+   "height": 1280,
+   "size_mb": 4.6,
+   "format": "dash-1985080342290595v - 720x1280 (DASH video)+dash-1342606184146544a - audio only (DASH audio)",
+   "duration": 20.133333,
+   "frames": 30,
+   "frames_s": 0.6,
+   "speech_s": 0.4,
+   "transcribe_s": 0.1,
+   "status": "done",
+   "title": "Mummy \"learns editing\" in Canva: funny photo edit with hair, shirt, glasses, hearts",
+   "usage": {
+    "model": "claude-sonnet-5-5",
+    "tokens_in": 11506,
+    "tokens_in_fresh": 10149,
+    "tokens_in_cached": 1357,
+    "tokens_out": 1327,
+    "cost_usd": 0.0539977,
+    "turns": 2,
+    "seconds": 10.3
+   },
+   "limits": {
+    "seven_day": 0.43
+   },
+   "total_s": 14.9
+  },
+  {
+   "id": "DOuM2pFiEsz",
+   "url": "https://www.instagram.com/reel/DOuM2pFiEsz/",
+   "status": "unavailable",
+   "reason": "no image found on the embed page"
+  }
+ ],
+ "wall_s": 108.7
+}
