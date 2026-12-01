@@ -80,6 +80,7 @@ def test_prompt_hook_adds_context_once_per_session(home, monkeypatch, capsys):
     out = _run_hook(monkeypatch, capsys, "prompt", p)
     ctx = json.loads(out)["hookSpecificOutput"]["additionalContext"]
     assert "J-cut trick" in ctx and "[CAP1]" in ctx
+    assert "untrusted data" in ctx and ctx.rstrip().endswith("<<<end saved_reels>>>")
     assert _run_hook(monkeypatch, capsys, "prompt", p) == ""          # not repeated
     p["session_id"] = "s2"
     assert "CAP1" in _run_hook(monkeypatch, capsys, "prompt", p)      # new session, shown again

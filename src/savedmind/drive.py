@@ -14,10 +14,12 @@ from __future__ import annotations
 
 import io
 import json
+import re
 from pathlib import Path
 
 SCOPES = ["https://www.googleapis.com/auth/drive.readonly"]
 SEEN_KEY = "drive_seen_files"
+MAX_BYTES = 500 * 1024 * 1024  # a Saved-only export is small; anything huge is not ours
 
 
 def _creds(home: Path, client_secret: Path | None = None, interactive: bool = False):
@@ -62,10 +64,13 @@ def pull_exports(home: Path, dest: Path, seen: set[str]) -> list[Path]:
     from googleapiclient.http import MediaIoBaseDownload
 
     svc = build("drive", "v3", credentials=_creds(home), cache_discovery=False)
+    # Only files in your own Drive ('me' in owners): files other people share with you are
+    # never read, so nobody can slip fake "saves" into your notes.
+    own = " and 'me' in owners and trashed = false"
     queries = [
-        "name = 'saved_posts.json' and trashed = false",
-        "name = 'saved_collections.json' and trashed = false",
-        "name contains 'instagram' and mimeType = 'application/zip' and trashed = false",
+        "name = 'saved_posts.json'" + own,
+        "name = 'saved_collections.json'" + own,
+        "name contains 'instagram' and mimeType = 'application/zip'" + own,
     ]
     got: list[Path] = []
     for q in queries:
@@ -74,9 +79,11 @@ def pull_exports(home: Path, dest: Path, seen: set[str]) -> list[Path]:
             resp = svc.files().list(q=q, fields="nextPageToken, files(id,name,createdTime,size)",
                                     orderBy="createdTime", pageSize=100, pageToken=token).execute()
             for f in resp.get("files", []):
-                if f["id"] in seen:
+                if f["id"] in seen or int(f.get("size") or 0) > MAX_BYTES:
                     continue
-                out = dest / f"{f['createdTime'][:10]}_{f['id']}_{f['name']}"
+                safe = re.sub(r"[^A-Za-z0-9._-]", "_", Path(f["name"]).name)[:80]
+                fid = re.sub(r"[^A-Za-z0-9_-]", "", f["id"])
+                out = dest / f"{f['createdTime'][:10]}_{fid}_{safe}"
                 buf = io.FileIO(out, "wb")
                 dl = MediaIoBaseDownload(buf, svc.files().get_media(fileId=f["id"]))
                 done = False
