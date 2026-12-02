@@ -80,7 +80,7 @@ savedmind doctor                   # checks ffmpeg, Claude login, speech-to-text
 Instagram → **Settings** → **Accounts Center** → **Your information and permissions** →
 **Export your information** → **Create export** → pick your account →
 **Export to external service** → **Google Drive** → **Customize information**: select only
-**Saved** → **Format: JSON** → **Frequency: Daily** → start the export.
+**Saved** → **Date range: All time** (so old saves come too) → **Format: JSON** (HTML also works) → **Frequency: Daily** → start the export.
 
 The first export holds everything you ever saved. Later ones hold only new saves.
 
