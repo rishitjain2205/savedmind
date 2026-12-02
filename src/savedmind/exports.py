@@ -146,33 +146,64 @@ def parse_json(data: Any) -> list[SavedEntry]:
 
 
 # ---- HTML exports -------------------------------------------------------------------------
-# The HTML export is a page of label/value cells: "URL <link> Caption <text> Owner Name <name>
-# Username <user> <date>". We flatten it to its text pieces and read those in order.
+# The HTML export is built from table rows. Each save is:
+#   <tr><td>URL <a href="post link">post link</a></td></tr>        <- the saved post (a real link)
+#   <tr><td>Caption</td><td>text</td></tr>                          <- label cell, value cell
+#   ... Owner: <tr><td>URL</td><td>their website</td></tr>, Name, Username rows ...
+#   <div>Nov 30, 2026 7:37 pm</div>                                 <- save time, outside any table
+# We read rows and cells by structure. Text a creator controls (caption, name, website) only
+# ever lands in a value cell, and value cells are never read as labels or as saved posts.
 
-DATE_RE = re.compile(r"^[A-Z][a-z]{2} \d{1,2}, \d{4} \d{1,2}:\d{2} [ap]m$")
+DATE_RE = re.compile(r"^[A-Z][a-z]{2} \d{1,2}, \d{4} \d{1,2}:\d{2}\s?[ap]m$")
 
 
-class _Texts(HTMLParser):
+class _Rows(HTMLParser):
+    """Turns the page into a list of rows (list of cells) and loose text outside tables."""
+
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
-        self.out: list[str] = []
+        self.items: list = []  # ("row", [cell, ...]) or ("text", str)
+        self._rows: list[list[dict]] = []
+        self._cells: list[dict] = []
+        self._href: str | None = None
         self._skip = 0
 
     def handle_starttag(self, tag, attrs):
         if tag in ("style", "script", "head"):
             self._skip += 1
+        elif tag == "tr":
+            self._rows.append([])
+        elif tag in ("td", "th") and self._rows:
+            cell = {"text": [], "links": []}
+            self._rows[-1].append(cell)
+            self._cells.append(cell)
+        elif tag == "a":
+            self._href = dict(attrs).get("href") or ""
 
     def handle_endtag(self, tag):
         if tag in ("style", "script", "head") and self._skip:
             self._skip -= 1
+        elif tag in ("td", "th") and self._cells:
+            self._cells.pop()
+        elif tag == "tr" and self._rows:
+            self.items.append(("row", self._rows.pop()))
+        elif tag == "a":
+            self._href = None
 
     def handle_data(self, data):
         t = data.strip()
-        if t and not self._skip:
-            self.out.append(t)
+        if not t or self._skip:
+            return
+        if not self._cells:
+            self.items.append(("text", t))
+        elif self._href is not None:
+            self._cells[-1]["links"].append((self._href, t))
+        else:
+            self._cells[-1]["text"].append(t)
 
 
 def _html_time(text: str) -> int:
+    text = re.sub(r"\s+", " ", text)
     try:
         return int(datetime.strptime(text, "%b %d, %Y %I:%M %p").replace(tzinfo=timezone.utc).timestamp())
     except ValueError:
@@ -180,37 +211,39 @@ def _html_time(text: str) -> int:
 
 
 def parse_html(page: str) -> list[SavedEntry]:
-    p = _Texts()
+    p = _Rows()
     p.feed(page)
-    t = p.out
     out: list[SavedEntry] = []
     cur: SavedEntry | None = None
-    collection = ""
-    i = 0
-    while i < len(t):
-        tok = t[i]
-        nxt = t[i + 1] if i + 1 < len(t) else ""
-        if tok == "Name" and i + 2 < len(t) and t[i + 2] == "Type":  # collection header
-            collection, cur = nxt, None
-            i += 2
+    collection, pending_name = "", ""
+    for kind, val in p.items:
+        if kind == "text":
+            if cur is not None and DATE_RE.match(val):
+                cur.saved_at = _html_time(val) or cur.saved_at
             continue
-        if tok == "Update time":  # belongs to the collection header, not a post
-            i += 2
+        cells = val
+        if len(cells) == 1:
+            c = cells[0]
+            # The saved post: a cell whose own label is "URL" and that holds a real link.
+            if c["text"][:1] == ["URL"] and len(c["links"]) == 1:
+                href, shown = c["links"][0]
+                n = normalize_url(href)
+                if n and normalize_url(shown) and normalize_url(shown)[0] == n[0]:
+                    cur = SavedEntry(n[0], n[1], n[2], collection=collection)
+                    out.append(cur)
             continue
-        n = normalize_url(tok)
-        if n and i and t[i - 1] == "URL":
-            cur = SavedEntry(n[0], n[1], n[2], collection=collection)
-            out.append(cur)
-        elif cur is not None:
-            if tok == "Caption" and not cur.caption:
-                cur.caption = nxt
-                i += 1
-            elif tok == "Username" and not cur.owner:
-                cur.owner = nxt.lstrip("@")
-                i += 1
-            elif DATE_RE.match(tok):
-                cur.saved_at = _html_time(tok) or cur.saved_at
-        i += 1
+        if len(cells) != 2 or len(cells[0]["text"]) != 1 or cells[0]["links"]:
+            continue
+        label, value = cells[0]["text"][0], "\n".join(cells[1]["text"])
+        if label == "Type":  # "Name / Type / Privacy / Update time" rows head a collection
+            collection, cur = pending_name, None
+        pending_name = value if label == "Name" else ""
+        if cur is None:
+            continue
+        if label == "Caption" and not cur.caption:
+            cur.caption = value
+        elif label == "Username" and not cur.owner:
+            cur.owner = value.lstrip("@")
     return out
 
 
