@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+  <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d6d"/><stop offset="1" stop-color="#ff9f1c"/></linearGradient>
+  <filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.10"/></filter>
+</defs>
+<rect width="1000" height="400" rx="18" fill="#ffffff"/>
+<text x="24" y="38" font-size="19" fill="#0f172a" font-weight="800">One tap on your phone, remembered in every Claude chat</text>
+<text x="24" y="61" font-size="13" fill="#64748b">Left to right: where each step happens. Nothing runs on a server; the only AI is your own Claude.</text>
+
+<!-- lane chips -->
+<g font-size="11" font-weight="700" letter-spacing="0.6">
+  <rect x="20" y="84" width="150" height="24" rx="12" fill="#fff1f3"/><text x="95" y="100" fill="#e11d48" text-anchor="middle">YOUR PHONE</text>
+  <rect x="184" y="84" width="150" height="24" rx="12" fill="#ecfdf5"/><text x="259" y="100" fill="#047857" text-anchor="middle">GOOGLE DRIVE</text>
+  <rect x="348" y="84" width="150" height="24" rx="12" fill="#f1f5f9"/><text x="423" y="100" fill="#334155" text-anchor="middle">YOUR COMPUTER</text>
+  <rect x="512" y="84" width="150" height="24" rx="12" fill="#fff7ed"/><text x="587" y="100" fill="#c2410c" text-anchor="middle">YOUR CLAUDE</text>
+  <rect x="676" y="84" width="150" height="24" rx="12" fill="#f1f5f9"/><text x="751" y="100" fill="#334155" text-anchor="middle">YOUR COMPUTER</text>
+  <rect x="840" y="84" width="140" height="24" rx="12" fill="#fff7ed"/><text x="910" y="100" fill="#c2410c" text-anchor="middle">ANY CLAUDE CHAT</text>
+</g>
+
+<!-- cards -->
+<g filter="url(#sh)">
+  <rect x="20" y="120" width="150" height="196" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="184" y="120" width="150" height="196" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="348" y="120" width="150" height="196" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="512" y="120" width="150" height="196" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="676" y="120" width="150" height="196" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="840" y="120" width="140" height="196" rx="14" fill="url(#brand)"/>
+</g>
+
+<!-- arrows -->
+<g stroke="#94a3b8" stroke-width="1.8" fill="none" marker-end="url(#ah)">
+  <path d="M171,218 H181"/><path d="M335,218 H345"/><path d="M499,218 H509"/><path d="M663,218 H673"/><path d="M827,218 H837"/>
+</g>
+
+<!-- 1 save -->
+<circle cx="44" cy="146" r="13" fill="#0f172a"/><text x="44" y="151" font-size="13" fill="#fff" font-weight="800" text-anchor="middle">1</text>
+<text x="64" y="151" font-size="15" fill="#0f172a" font-weight="800">Tap Save</text>
+<g transform="translate(70,166)"><path d="M6 0h22a4 4 0 0 1 4 4v38L17 33 2 42V4a4 4 0 0 1 4-4Z" fill="url(#brand)"/><path d="M13 11v14l11-7-11-7Z" fill="#fff"/></g>
+<text font-size="12" fill="#64748b"><tspan x="32" y="236">In the Instagram app,</tspan><tspan x="32" y="253">like you always do.</tspan><tspan x="32" y="278" fill="#0f172a" font-weight="700">Nothing new to</tspan><tspan x="32" y="295" fill="#0f172a" font-weight="700">install on the phone.</tspan></text>
+
+<!-- 2 export -->
+<circle cx="208" cy="146" r="13" fill="#0f172a"/><text x="208" y="151" font-size="13" fill="#fff" font-weight="800" text-anchor="middle">2</text>
+<text x="228" y="151" font-size="15" fill="#0f172a" font-weight="800">Daily export</text>
+<g transform="translate(236,170)" fill="none" stroke="#047857" stroke-width="2.4" stroke-linejoin="round"><path d="M4 30 16 8h16l12 22-8 12H12Z"/><path d="M16 8l12 22M32 8 20 30M4 30h40"/></g>
+<text font-size="12" fill="#64748b"><tspan x="196" y="236">Meta's official export</tspan><tspan x="196" y="253">puts your Saved list</tspan><tspan x="196" y="270">in your Drive each day.</tspan><tspan x="196" y="295" fill="#0f172a" font-weight="700">Old saves come too.</tspan></text>
+
+<!-- 3 watch -->
+<circle cx="372" cy="146" r="13" fill="#0f172a"/><text x="372" y="151" font-size="13" fill="#fff" font-weight="800" text-anchor="middle">3</text>
+<text x="392" y="151" font-size="15" fill="#0f172a" font-weight="800">Watch</text>
+<g transform="translate(372,170)"><rect width="102" height="40" rx="6" fill="#0f172a"/><g fill="#334155"><rect x="6" y="6" width="17" height="28" rx="3"/><rect x="29" y="6" width="17" height="28" rx="3" fill="#ff4d6d"/><rect x="52" y="6" width="17" height="28" rx="3"/><rect x="75" y="6" width="17" height="28" rx="3" fill="#ff9f1c"/></g></g>
+<text font-size="12" fill="#64748b"><tspan x="360" y="236">Downloads the reel,</tspan><tspan x="360" y="253">keeps the frames that</tspan><tspan x="360" y="270">change, turns speech</tspan><tspan x="360" y="287">into text offline.</tspan></text>
+
+<!-- 4 understand -->
+<circle cx="536" cy="146" r="13" fill="#0f172a"/><text x="536" y="151" font-size="13" fill="#fff" font-weight="800" text-anchor="middle">4</text>
+<text x="556" y="151" font-size="15" fill="#0f172a" font-weight="800">Understand</text>
+<g transform="translate(536,168)"><rect width="102" height="46" rx="8" fill="#fff7ed" stroke="#fed7aa"/><rect x="10" y="10" width="60" height="7" rx="3.5" fill="#c2410c"/><rect x="10" y="22" width="82" height="5" rx="2.5" fill="#fdba74"/><rect x="10" y="32" width="70" height="5" rx="2.5" fill="#fdba74"/></g>
+<text font-size="12" fill="#64748b"><tspan x="524" y="236">Claude reads frames,</tspan><tspan x="524" y="253">speech and caption,</tspan><tspan x="524" y="270">writes a short note.</tspan><tspan x="524" y="295" fill="#0f172a" font-weight="700">~11k tokens a reel.</tspan></text>
+
+<!-- 5 remember -->
+<circle cx="700" cy="146" r="13" fill="#0f172a"/><text x="700" y="151" font-size="13" fill="#fff" font-weight="800" text-anchor="middle">5</text>
+<text x="720" y="151" font-size="15" fill="#0f172a" font-weight="800">Remember</text>
+<g transform="translate(712,170)" fill="none" stroke="#334155" stroke-width="2.4"><ellipse cx="38" cy="8" rx="28" ry="7"/><path d="M10 8v26c0 4 13 7 28 7s28-3 28-7V8M10 21c0 4 13 7 28 7s28-3 28-7"/></g>
+<text font-size="12" fill="#64748b"><tspan x="688" y="236">Notes and a few small</tspan><tspan x="688" y="253">frames, searchable, in</tspan><tspan x="688" y="270">one folder on your</tspan><tspan x="688" y="287">computer.</tspan><tspan x="688" y="304" fill="#0f172a" font-weight="700">Video deleted.</tspan></text>
+
+<!-- 6 recall -->
+<circle cx="864" cy="146" r="13" fill="#ffffff"/><text x="864" y="151" font-size="13" fill="#e11d48" font-weight="800" text-anchor="middle">6</text>
+<text x="884" y="151" font-size="15" fill="#ffffff" font-weight="800">Recall</text>
+<g transform="translate(852,168)"><rect width="116" height="50" rx="10" fill="#ffffff" fill-opacity="0.95"/><text x="9" y="21" font-size="10" fill="#0f172a" font-weight="700">"You saved a reel</text><text x="9" y="37" font-size="10" fill="#0f172a" font-weight="700">about this..."</text></g>
+<text font-size="12" fill="#ffffff"><tspan x="852" y="240">Talk about the topic</tspan><tspan x="852" y="257">and Claude brings</tspan><tspan x="852" y="274">the reel up by itself.</tspan></text>
+
+<!-- footer -->
+<rect x="20" y="334" width="960" height="46" rx="12" fill="#f8fafc"/>
+<text x="40" y="362" font-size="13" fill="#334155"><tspan font-weight="800" fill="#0f172a">Runs every 3 hours.</tspan>  Stops by itself at 70% of your Claude usage limit, so a big backfill never locks you out of your own chats.</text>
+</svg>
