@@ -1,4 +1,4 @@
-"""Read Instagram's "Download your information" export (JSON) and pull out saved posts.
+"""Read Instagram's "Download your information" export (JSON or HTML) and pull out saved posts.
 
 Meta has changed the export layout several times, so this parser does not trust any one
 shape. It walks the JSON, treats every object that holds exactly one Instagram post link
@@ -12,6 +12,8 @@ import json
 import re
 import zipfile
 from dataclasses import dataclass
+from datetime import datetime, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Iterable, Iterator
 
@@ -143,31 +145,104 @@ def parse_json(data: Any) -> list[SavedEntry]:
     return list(_records(data))
 
 
+# ---- HTML exports -------------------------------------------------------------------------
+# The HTML export is a page of label/value cells: "URL <link> Caption <text> Owner Name <name>
+# Username <user> <date>". We flatten it to its text pieces and read those in order.
+
+DATE_RE = re.compile(r"^[A-Z][a-z]{2} \d{1,2}, \d{4} \d{1,2}:\d{2} [ap]m$")
+
+
+class _Texts(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.out: list[str] = []
+        self._skip = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("style", "script", "head"):
+            self._skip += 1
+
+    def handle_endtag(self, tag):
+        if tag in ("style", "script", "head") and self._skip:
+            self._skip -= 1
+
+    def handle_data(self, data):
+        t = data.strip()
+        if t and not self._skip:
+            self.out.append(t)
+
+
+def _html_time(text: str) -> int:
+    try:
+        return int(datetime.strptime(text, "%b %d, %Y %I:%M %p").replace(tzinfo=timezone.utc).timestamp())
+    except ValueError:
+        return 0
+
+
+def parse_html(page: str) -> list[SavedEntry]:
+    p = _Texts()
+    p.feed(page)
+    t = p.out
+    out: list[SavedEntry] = []
+    cur: SavedEntry | None = None
+    collection = ""
+    i = 0
+    while i < len(t):
+        tok = t[i]
+        nxt = t[i + 1] if i + 1 < len(t) else ""
+        if tok == "Name" and i + 2 < len(t) and t[i + 2] == "Type":  # collection header
+            collection, cur = nxt, None
+            i += 2
+            continue
+        if tok == "Update time":  # belongs to the collection header, not a post
+            i += 2
+            continue
+        n = normalize_url(tok)
+        if n and i and t[i - 1] == "URL":
+            cur = SavedEntry(n[0], n[1], n[2], collection=collection)
+            out.append(cur)
+        elif cur is not None:
+            if tok == "Caption" and not cur.caption:
+                cur.caption = nxt
+                i += 1
+            elif tok == "Username" and not cur.owner:
+                cur.owner = nxt.lstrip("@")
+                i += 1
+            elif DATE_RE.match(tok):
+                cur.saved_at = _html_time(tok) or cur.saved_at
+        i += 1
+    return out
+
+
 def _json_sources(path: Path) -> Iterable[tuple[str, Any]]:
     def wanted(name: str) -> bool:
-        n = name.lower()
-        return n.endswith(".json") and "saved" in n
+        n = Path(name).name.lower()
+        return n.endswith((".json", ".html")) and "saved" in n
+
+    def load(name: str, raw: str) -> Any:
+        return ("html", raw) if name.lower().endswith(".html") else json.loads(raw)
 
     if path.is_file() and path.suffix.lower() == ".zip":
         with zipfile.ZipFile(path) as z:
             for name in z.namelist():
                 if wanted(name):
-                    yield name, json.loads(z.read(name).decode("utf-8"))
+                    yield name, load(name, z.read(name).decode("utf-8"))
     elif path.is_file():
-        yield path.name, json.loads(path.read_text(encoding="utf-8"))
+        yield path.name, load(path.name, path.read_text(encoding="utf-8"))
     elif path.is_dir():
         for p in sorted(path.rglob("*")):
             if p.is_file() and p.suffix.lower() == ".zip":
                 yield from _json_sources(p)
-            elif p.is_file() and wanted(str(p.relative_to(path))):
-                yield str(p), json.loads(p.read_text(encoding="utf-8"))
+            elif p.is_file() and wanted(p.name):
+                yield str(p), load(p.name, p.read_text(encoding="utf-8"))
 
 
 def read_export(path: str | Path) -> list[SavedEntry]:
     """All saved posts in an export, merged by shortcode (collections fill in the group name)."""
     merged: dict[str, SavedEntry] = {}
     for name, data in _json_sources(Path(path).expanduser()):
-        for e in parse_json(data):
+        found = parse_html(data[1]) if isinstance(data, tuple) else parse_json(data)
+        for e in found:
             cur = merged.get(e.shortcode)
             if cur is None:
                 merged[e.shortcode] = e

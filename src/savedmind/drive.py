@@ -1,7 +1,7 @@
 """Read Instagram's daily "Saved" export from Google Drive.
 
 Instagram (Accounts Center -> Export your information -> Export to external service ->
-Google Drive, Saved only, JSON, daily) drops a folder like
+Google Drive, Saved only, JSON or HTML, daily) drops a folder like
   instagram-<user>-<date>-<random>/your_instagram_activity/saved/saved_posts.json
 into your Drive every day. We search Drive for those JSON files (and zips), download the ones
 we have not read yet, and hand them to exports.read_export.
@@ -68,8 +68,8 @@ def pull_exports(home: Path, dest: Path, seen: set[str]) -> list[Path]:
     # never read, so nobody can slip fake "saves" into your notes.
     own = " and 'me' in owners and trashed = false"
     queries = [
-        "name = 'saved_posts.json'" + own,
-        "name = 'saved_collections.json'" + own,
+        "(name = 'saved_posts.json' or name = 'saved_posts.html')" + own,
+        "(name = 'saved_collections.json' or name = 'saved_collections.html')" + own,
         "name contains 'instagram' and mimeType = 'application/zip'" + own,
     ]
     got: list[Path] = []

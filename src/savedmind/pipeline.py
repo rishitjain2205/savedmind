@@ -161,9 +161,10 @@ def run_queue(s: Settings, store: Store, limit: int | None = None,
             u = d["usage"]
             log(f"    done: {d['title']} | {d['frames']} frames | {u['tokens_in']} in / "
                 f"{u['tokens_out']} out tokens")
-            busy = max(d.get("limits", {}).values(), default=0)
+            win, busy = max(d.get("limits", {}).items(), key=lambda kv: kv[1], default=("", 0))
             if busy >= s.pause_at_usage:
-                report.paused_reason = (f"Claude usage window at {busy:.0%} (pause_at_usage "
+                label = win.replace("_", " ").replace("seven day", "weekly").replace("five hour", "5-hour")
+                report.paused_reason = (f"Claude {label} usage at {busy:.0%} (pause_at_usage "
                                         f"{s.pause_at_usage:.0%}); the rest waits for the next run")
                 log(report.paused_reason)
                 break

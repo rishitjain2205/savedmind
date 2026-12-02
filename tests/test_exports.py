@@ -78,3 +78,40 @@ def test_read_export_folder_and_zip_merge(tmp_path):
     with zipfile.ZipFile(z, "w") as zf:
         zf.writestr("your_instagram_activity/saved/saved_posts.json", json.dumps(LABELS))
     assert [e.shortcode for e in read_export(z)] == ["DNew11111"]
+
+
+HTML_POSTS = """<html><head><style>.x{}</style><title>Saved posts</title></head><body><main>
+<table><tr><td>URL<div><a href="https://www.instagram.com/reel/AAAAA11111/">https://www.instagram.com/reel/AAAAA11111/</a></div></td></tr>
+<tr><td>Caption</td><td>Best ramen in Tokyo &amp; Osaka</td></tr>
+<tr><td><h2>Owner</h2><div>Name</div><div>Ramen Guy</div><div>Username</div><div>ramen.guy</div></td></tr>
+<tr><td>Nov 30, 2026 7:37 pm</td></tr></table>
+<table><tr><td>URL<div><a href="https://www.instagram.com/p/BBBBB22222/">https://www.instagram.com/p/BBBBB22222/</a></div></td></tr>
+<tr><td><h2>Owner</h2><div>URL</div><div>https://linktr.ee/x</div><div>Username</div><div>photo.person</div></td></tr>
+<tr><td>Nov 29, 2026 6:13 am</td></tr></table></main></body></html>"""
+
+HTML_COLLECTIONS = """<html><body><main>
+<div>Name</div><div>recipes</div><div>Type</div><div>Default</div><div>Update time</div><div>Jul 01, 2026 8:51 am</div>
+<div>Media</div><div>URL</div><a href="https://www.instagram.com/reel/AAAAA11111/">https://www.instagram.com/reel/AAAAA11111/</a>
+<div>Name</div><div>travel</div><div>Type</div><div>Default</div><div>Update time</div><div>Jul 02, 2026 8:51 am</div>
+<div>Media</div><div>URL</div><a href="https://www.instagram.com/reel/CCCCC33333/">https://www.instagram.com/reel/CCCCC33333/</a>
+</main></body></html>"""
+
+
+def test_html_export(tmp_path):
+    from savedmind.exports import parse_html
+
+    posts = parse_html(HTML_POSTS)
+    assert [p.shortcode for p in posts] == ["AAAAA11111", "BBBBB22222"]
+    assert posts[0].owner == "ramen.guy" and posts[0].caption == "Best ramen in Tokyo & Osaka"
+    assert posts[0].saved_at > posts[1].saved_at > 0
+    assert posts[1].kind == "p" and posts[1].owner == "photo.person"
+
+    d = tmp_path / "your_instagram_activity" / "saved"
+    d.mkdir(parents=True)
+    (d / "saved_posts.html").write_text(HTML_POSTS)
+    (d / "saved_collections.html").write_text(HTML_COLLECTIONS)
+    merged = {e.shortcode: e for e in read_export(tmp_path)}
+    assert merged["AAAAA11111"].collection == "recipes"
+    assert merged["CCCCC33333"].collection == "travel"
+    assert merged["AAAAA11111"].saved_at == posts[0].saved_at  # collection "Update time" is not a save time
+    assert len(merged) == 3
